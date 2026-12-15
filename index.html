@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wry — know what your change might break, before it breaks</title>
+<meta name="description" content="Wry is a code-change impact agent. It traces multi-hop import dependencies in a graph and ranks the tests to run first.">
+<style>
+  :root { --ink:#14161a; --muted:#5b6068; --line:#e6e4de; --bg:#faf9f6; --accent:#b3541e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: Georgia, 'Times New Roman', serif; line-height:1.55; }
+  main { max-width:680px; margin:0 auto; padding:72px 24px 96px; }
+  .wordmark { font-size:15px; letter-spacing:.35em; text-transform:uppercase; color:var(--accent); margin:0 0 56px; }
+  h1 { font-size:42px; line-height:1.15; font-weight:normal; margin:0 0 24px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 48px; }
+  h2 { font-size:15px; letter-spacing:.18em; text-transform:uppercase; font-weight:normal;
+       border-top:1px solid var(--line); padding-top:28px; margin:40px 0 14px; }
+  p { margin:0 0 14px; font-size:17px; }
+  ol { margin:0; padding-left:22px; font-size:17px; }
+  li { margin-bottom:10px; }
+  footer { border-top:1px solid var(--line); margin-top:56px; padding-top:24px;
+           font-size:15px; color:var(--muted); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <p class="wordmark">Wry</p>
+  <h1>Know what your change might break, before it breaks.</h1>
+  <p class="lede">Wry is a code-change impact agent for developers. Point it at a
+  changed file and it traces the multi-hop import dependencies around that change,
+  so you can see the blast radius before you merge — not after production does.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Graph, not grep.</strong> Your codebase's import structure is stored
+    as a graph (FalkorDB), so impact is a traversal, not a text search.</li>
+    <li><strong>Blast radius.</strong> Wry walks the dependency graph outward from
+    the changed file and shows everything downstream that could be affected.</li>
+    <li><strong>Tests, ranked.</strong> PageRank over the graph ranks which tests
+    to run first, so the most exposed code gets checked earliest.</li>
+  </ol>
+
+  <h2>Why</h2>
+  <p>Code-graph tools answer questions about code. Wry acts on it: it turns a diff
+  into a short, ordered list of what to verify, and flags security-relevant changes
+  before merge.</p>
+
+  <footer>
+    Built by Aman Rane, Mumbai. Working prototype; no external capital raised.
+  </footer>
+</main>
+</body>
+</html>
